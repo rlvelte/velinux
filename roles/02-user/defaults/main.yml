@@ -116,4 +116,7 @@ velinux_user_plain_fonts:
     files:
       - "https://raw.githubusercontent.com/google/fonts/main/ofl/slabo13px/Slabo13px-Regular.ttf"
       - "https://raw.githubusercontent.com/google/fonts/main/ofl/slabo27px/Slabo27px-Regular.ttf"
-  
+  - name: RobotoMono
+    files:
+      - "https://raw.githubusercontent.com/google/fonts/main/ofl/robotomono/RobotoMono%5Bwght%5D.ttf"
+      - "https://raw.githubusercontent.com/google/fonts/main/ofl/robotomono/RobotoMono-Italic%5Bwght%5D.ttf"
