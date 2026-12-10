@@ -1,5 +1,5 @@
 ---
-- name: Create Kitty configuration root
+- name: Create Kitty configuration directory
   ansible.builtin.file:
     path: "{{ target_user_home }}/.config/kitty"
     state: directory
@@ -7,14 +7,14 @@
     group: "{{ target_user_gid }}"
     mode: "0755"
 
-- name: Create Kitty configuration directories
+- name: Create Kitty configuration subdirectories
   ansible.builtin.file:
     path: "{{ target_user_home }}/.config/kitty/{{ kitty_item.path }}"
     state: directory
     owner: "{{ target_user_uid }}"
     group: "{{ target_user_gid }}"
     mode: "0755"
-  loop: "{{ lookup('community.general.filetree', role_path + '/templates/kitty', wantlist=True) }}"
+  loop: "{{ lookup('community.general.filetree', role_path + '/files/kitty', wantlist=True) }}"
   loop_control:
     loop_var: kitty_item
   when: kitty_item.state == 'directory'
@@ -26,7 +26,7 @@
     owner: "{{ target_user_uid }}"
     group: "{{ target_user_gid }}"
     mode: preserve
-  loop: "{{ lookup('community.general.filetree', role_path + '/templates/kitty', wantlist=True) }}"
+  loop: "{{ lookup('community.general.filetree', role_path + '/files/kitty', wantlist=True) }}"
   loop_control:
     loop_var: kitty_item
   when: kitty_item.state == 'file'

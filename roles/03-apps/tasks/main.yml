@@ -31,10 +31,7 @@
 - name: Configure Kitty
   ansible.builtin.include_tasks: kitty.yml
 
-- name: Install uv
-  ansible.builtin.include_tasks: uv.yml
-
-- name: Install OpenCode
+- name: Configure OpenCode
   ansible.builtin.include_tasks: opencode.yml
 
 - name: Configure Vim

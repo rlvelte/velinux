@@ -1,5 +1,5 @@
 ---
-- name: Enable the Cockpit web console socket
+- name: Enable Cockpit web console socket
   ansible.builtin.systemd:
     name: cockpit.socket
     enabled: true

@@ -1,12 +1,12 @@
 ---
-- name: Create Noctalia configuration directories
+- name: Create Noctalia configuration subdirectories
   ansible.builtin.file:
     path: "{{ target_user_home }}/.config/noctalia/{{ noctalia_item.path }}"
     state: directory
     owner: "{{ target_user_uid }}"
     group: "{{ target_user_gid }}"
     mode: "0755"
-  loop: "{{ lookup('community.general.filetree', role_path + '/templates/noctalia', wantlist=True) }}"
+  loop: "{{ lookup('community.general.filetree', role_path + '/files/noctalia', wantlist=True) }}"
   loop_control:
     loop_var: noctalia_item
   when: noctalia_item.state == 'directory'
@@ -18,7 +18,7 @@
     owner: "{{ target_user_uid }}"
     group: "{{ target_user_gid }}"
     mode: "0644"
-  loop: "{{ lookup('community.general.filetree', role_path + '/templates/noctalia', wantlist=True) }}"
+  loop: "{{ lookup('community.general.filetree', role_path + '/files/noctalia', wantlist=True) }}"
   loop_control:
     loop_var: noctalia_item
   when: noctalia_item.state == 'file'

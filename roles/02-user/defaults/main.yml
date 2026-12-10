@@ -10,7 +10,6 @@ velinux_user_repositories:
 
 velinux_user_dependencies:
   - git
-  - curl
   - gcc
   - gcc-c++
   - meson

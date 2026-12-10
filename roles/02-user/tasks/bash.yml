@@ -1,5 +1,5 @@
 ---
-- name: Create Bash configuration root
+- name: Create Bash configuration directory
   ansible.builtin.file:
     path: "{{ target_user_home }}/.config/bash"
     state: directory
@@ -20,14 +20,14 @@
   become_user: "{{ target_user }}"
   when: not oh_my_bash.stat.exists
 
-- name: Create Bash configuration directories
+- name: Create Bash configuration subdirectories
   ansible.builtin.file:
     path: "{{ target_user_home }}/.config/bash/{{ bash_item.path }}"
     state: directory
     owner: "{{ target_user_uid }}"
     group: "{{ target_user_gid }}"
     mode: "0755"
-  loop: "{{ lookup('community.general.filetree', role_path + '/templates/bash', wantlist=True) }}"
+  loop: "{{ lookup('community.general.filetree', role_path + '/files/bash', wantlist=True) }}"
   loop_control:
     loop_var: bash_item
   when: bash_item.state == 'directory'
@@ -35,16 +35,16 @@
 - name: Deploy Bash configuration files
   ansible.builtin.copy:
     src: "{{ bash_item.src }}"
-    dest: "{{ target_user_home }}/.config/bash/{{ bash_item.path | regex_replace('\\.j2$', '') }}"
+    dest: "{{ target_user_home }}/.config/bash/{{ bash_item.path }}"
     owner: "{{ target_user_uid }}"
     group: "{{ target_user_gid }}"
     mode: "0644"
-  loop: "{{ lookup('community.general.filetree', role_path + '/templates/bash', wantlist=True) }}"
+  loop: "{{ lookup('community.general.filetree', role_path + '/files/bash', wantlist=True) }}"
   loop_control:
     loop_var: bash_item
   when: bash_item.state == 'file'
 
-- name: Link the Bash runtime file from the home directory
+- name: Link Bash runtime file from home directory
   ansible.builtin.file:
     src: "{{ target_user_home }}/.config/bash/.bashrc"
     dest: "{{ target_user_home }}/.bashrc"

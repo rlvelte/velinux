@@ -1,5 +1,5 @@
 ---
-- name: Ensure the greeter system user exists
+- name: Create greeter system user
   ansible.builtin.user:
     name: greeter
     system: true
@@ -7,37 +7,46 @@
     shell: /usr/sbin/nologin
     create_home: false
 
-- name: Create greetd configuration directories
+- name: Create greetd configuration subdirectories
   ansible.builtin.file:
     path: "/etc/greetd/{{ greetd_item.path }}"
     state: directory
     owner: root
     group: root
     mode: "0755"
-  loop: "{{ lookup('community.general.filetree', role_path + '/templates/greetd', wantlist=True) }}"
+  loop: "{{ lookup('community.general.filetree', role_path + '/files/greetd', wantlist=True) }}"
   loop_control:
     loop_var: greetd_item
   when: greetd_item.state == 'directory'
 
 - name: Deploy greetd configuration files
-  ansible.builtin.template:
+  ansible.builtin.copy:
     src: "{{ greetd_item.src }}"
-    dest: "/etc/greetd/{{ greetd_item.path | regex_replace('\\.j2$', '') }}"
+    dest: "/etc/greetd/{{ greetd_item.path }}"
     owner: root
     group: root
     mode: "0644"
-  loop: "{{ lookup('community.general.filetree', role_path + '/templates/greetd', wantlist=True) }}"
+  loop: "{{ lookup('community.general.filetree', role_path + '/files/greetd', wantlist=True) }}"
   loop_control:
     loop_var: greetd_item
   when: greetd_item.state == 'file'
   notify: Restart greetd
 
-- name: Enable the greetd service
+- name: Render greetd configuration template
+  ansible.builtin.template:
+    src: greetd/config.toml.j2
+    dest: /etc/greetd/config.toml
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart greetd
+
+- name: Enable greetd service
   ansible.builtin.systemd:
     name: greetd.service
     enabled: true
 
-- name: Link greetd as the display-manager service
+- name: Link greetd as display-manager service
   ansible.builtin.file:
     src: /usr/lib/systemd/system/greetd.service
     dest: /etc/systemd/system/display-manager.service

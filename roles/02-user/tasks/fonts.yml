@@ -1,10 +1,10 @@
 ---
-- name: Fetch the latest Nerd Fonts release metadata
+- name: Fetch latest Nerd Fonts release metadata
   ansible.builtin.uri:
     url: https://api.github.com/repos/ryanoasis/nerd-fonts/releases/latest
   register: nerd_fonts_release
 
-- name: Resolve the Nerd Font assets
+- name: Resolve Nerd Font assets
   ansible.builtin.set_fact:
     nerd_font_assets: "{{ nerd_font_assets | default([])
       + [{
@@ -18,13 +18,13 @@
   loop_control:
     loop_var: nerd_font
 
-- name: Check the installed Nerd Font releases
+- name: Check installed Nerd Font releases
   ansible.builtin.stat:
     path: "{{ item.dest }}/.nerd-fonts-{{ nerd_fonts_release.json.tag_name }}"
   loop: "{{ nerd_font_assets }}"
   register: nerd_font_stamps
 
-- name: Create the Nerd Font directories
+- name: Create Nerd Font directories
   ansible.builtin.file:
     path: "{{ item.dest }}"
     state: directory
@@ -33,7 +33,7 @@
   become: true
   become_user: "{{ target_user }}"
 
-- name: Download the Nerd Fonts
+- name: Download Nerd Fonts
   ansible.builtin.get_url:
     url: "{{ item.0.url }}"
     dest: "/tmp/{{ item.0.name }}.zip"
@@ -44,7 +44,7 @@
   when: not item.1.stat.exists
   register: nerd_font_downloads
 
-- name: Install the Nerd Fonts
+- name: Install Nerd Fonts
   ansible.builtin.unarchive:
     src: "/tmp/{{ item.0.name }}.zip"
     dest: "{{ item.0.dest }}"
@@ -56,7 +56,7 @@
   become: true
   become_user: "{{ target_user }}"
 
-- name: Stamp the installed Nerd Font releases
+- name: Stamp installed Nerd Font releases
   ansible.builtin.file:
     path: "{{ item.0.dest }}/.nerd-fonts-{{ nerd_fonts_release.json.tag_name }}"
     state: touch
@@ -68,7 +68,7 @@
   become: true
   become_user: "{{ target_user }}"
 
-- name: Create the regular font directories
+- name: Create regular font directories
   ansible.builtin.file:
     path: "{{ target_user_home }}/.local/share/fonts/{{ plain_font.name }}"
     state: directory
@@ -81,7 +81,7 @@
   become: true
   become_user: "{{ target_user }}"
 
-- name: Install the regular fonts
+- name: Install regular fonts
   ansible.builtin.get_url:
     url: "{{ plain_font.1 }}"
     dest: "{{ target_user_home }}/.local/share/fonts/{{ plain_font.0.name }}/{{ plain_font.1 | basename | regex_replace('%5B', '[') | regex_replace('%5D', ']') }}"
@@ -94,7 +94,7 @@
     label: "{{ plain_font.0.name }} {{ plain_font.1 | basename }}"
   register: plain_font_downloads
 
-- name: Refresh the font cache
+- name: Refresh font cache
   ansible.builtin.command:
     cmd: fc-cache -f
   become: true

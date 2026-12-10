@@ -1,5 +1,5 @@
 ---
-- name: Create the GnuPG home directory
+- name: Create GnuPG home directory
   ansible.builtin.file:
     path: "{{ target_user_home }}/.gnupg"
     state: directory
@@ -7,8 +7,8 @@
     group: "{{ target_user_gid }}"
     mode: "0700"
 
-- name: Deploy the GnuPG configuration files
-  ansible.builtin.template:
+- name: Deploy GnuPG configuration files
+  ansible.builtin.copy:
     src: "gnupg/{{ gpg_item }}"
     dest: "{{ target_user_home }}/.gnupg/{{ gpg_item }}"
     owner: "{{ target_user_uid }}"
@@ -22,7 +22,7 @@
     loop_var: gpg_item
   notify: Restart the gpg-agent
 
-- name: Enable the smartcard daemon at boot
+- name: Enable smartcard daemon at boot
   ansible.builtin.systemd:
     name: pcscd.service
     enabled: true
@@ -38,7 +38,7 @@
     cmd: udevadm trigger --action=add --subsystem-match=usb --property-match=ID_SMARTCARD_READER=1
   changed_when: false
 
-- name: Prime the gpg-agent after provisioning
+- name: Prime gpg-agent after provisioning
   ansible.builtin.command:
     cmd: >-
       runuser -u {{ target_user }} --
@@ -49,7 +49,7 @@
   changed_when: true
   notify: Restart the gpg-agent
 
-- name: Learn the SSH identities provided
+- name: Check SSH identities provided by the smartcard
   ansible.builtin.command:
     cmd: >-
       runuser -u {{ target_user }} --
@@ -62,7 +62,7 @@
   failed_when: false
   register: gpg_ssh_identities
 
-- name: Report when the authentication key is not served over SSH
+- name: Report when authentication key is not served over SSH
   ansible.builtin.debug:
     msg: >-
       No SSH identities were learned from the card. Attach the key and run the playbook again.

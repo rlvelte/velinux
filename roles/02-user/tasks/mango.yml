@@ -27,14 +27,14 @@
   when: velinux_mango_version not in (mango_version.stdout | default(''))
   changed_when: true
 
-- name: Create Mango configuration directories
+- name: Create Mango configuration subdirectories
   ansible.builtin.file:
     path: "{{ target_user_home }}/.config/mango/{{ mango_item.path }}"
     state: directory
     owner: "{{ target_user_uid }}"
     group: "{{ target_user_gid }}"
     mode: "0755"
-  loop: "{{ lookup('community.general.filetree', role_path + '/templates/mango', wantlist=True) }}"
+  loop: "{{ lookup('community.general.filetree', role_path + '/files/mango', wantlist=True) }}"
   loop_control:
     loop_var: mango_item
   when: mango_item.state == 'directory'
@@ -46,12 +46,12 @@
     owner: "{{ target_user_uid }}"
     group: "{{ target_user_gid }}"
     mode: "0644"
-  loop: "{{ lookup('community.general.filetree', role_path + '/templates/mango', wantlist=True) }}"
+  loop: "{{ lookup('community.general.filetree', role_path + '/files/mango', wantlist=True) }}"
   loop_control:
     loop_var: mango_item
   when: mango_item.state == 'file'
 
-- name: Remove the outdated bare Mango config file
+- name: Remove outdated bare Mango configuration file
   ansible.builtin.file:
     path: "{{ target_user_home }}/.config/mango/config"
     state: absent

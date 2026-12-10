@@ -24,9 +24,6 @@ velinux_apps_repositories:
     repo: "https://download.opensuse.org/repositories/home:/rvelte/openSUSE_Tumbleweed/"
 
 velinux_apps_dependencies:
-  - curl
-  - git
-  - tar
   - libX11-6
   - libXext6
   - libXi6

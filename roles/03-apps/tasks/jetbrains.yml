@@ -1,10 +1,10 @@
 ---
-- name: Check whether the JetBrains Toolbox is already installed
+- name: Check whether JetBrains Toolbox is installed
   ansible.builtin.stat:
     path: "{{ target_user_home }}/.local/bin/jetbrains-toolbox"
   register: jetbrains_toolbox
 
-- name: Install the JetBrains Toolbox
+- name: Install JetBrains Toolbox
   ansible.builtin.shell: |
     set -euo pipefail
     rm -rf /tmp/jetbrains-toolbox-download

@@ -1,5 +1,5 @@
 ---
-- name: Converge openSUSE installation to velinux desktop
+- name: Configure velinux desktop on openSUSE
   hosts: all
   gather_facts: true
   pre_tasks:
@@ -19,7 +19,7 @@
       ansible.builtin.service_facts:
       tags: always
 
-    - name: Discover the single regular user on the target host
+    - name: Discover regular users on target host
       ansible.builtin.shell:
         cmd: >-
           set -o pipefail;
@@ -30,7 +30,7 @@
       register: target_passwd
       tags: always
 
-    - name: Assert exactly one regular user exists on the target host
+    - name: Assert exactly one regular user exists on target host
       ansible.builtin.assert:
         that:
           - target_passwd.stdout_lines | length == 1
@@ -60,7 +60,7 @@
       ansible.builtin.meta: flush_handlers
       tags: always
 
-    - name: Set graphical as the default systemd target
+    - name: Set graphical as default systemd target
       ansible.builtin.file:
         src: /usr/lib/systemd/system/graphical.target
         dest: /etc/systemd/system/default.target

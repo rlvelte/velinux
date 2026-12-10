@@ -34,14 +34,14 @@
     group: "{{ target_user_gid }}"
     mode: "0755"
 
-- name: Create OpenCode template directories
+- name: Create OpenCode configuration subdirectories
   ansible.builtin.file:
     path: "{{ target_user_home }}/.config/opencode/{{ opencode_item.path }}"
     state: directory
     owner: "{{ target_user_uid }}"
     group: "{{ target_user_gid }}"
     mode: "0755"
-  loop: "{{ lookup('community.general.filetree', role_path + '/templates/opencode', wantlist=True) }}"
+  loop: "{{ lookup('community.general.filetree', role_path + '/files/opencode', wantlist=True) }}"
   loop_control:
     loop_var: opencode_item
   when: opencode_item.state == 'directory'
@@ -49,11 +49,11 @@
 - name: Deploy OpenCode configuration files
   ansible.builtin.copy:
     src: "{{ opencode_item.src }}"
-    dest: "{{ target_user_home }}/.config/opencode/{{ opencode_item.path | regex_replace('\\.j2$', '') }}"
+    dest: "{{ target_user_home }}/.config/opencode/{{ opencode_item.path }}"
     owner: "{{ target_user_uid }}"
     group: "{{ target_user_gid }}"
     mode: "0644"
-  loop: "{{ lookup('community.general.filetree', role_path + '/templates/opencode', wantlist=True) }}"
+  loop: "{{ lookup('community.general.filetree', role_path + '/files/opencode', wantlist=True) }}"
   loop_control:
     loop_var: opencode_item
   when: opencode_item.state == 'file'

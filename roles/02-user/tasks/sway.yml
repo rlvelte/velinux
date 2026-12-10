@@ -27,14 +27,14 @@
   when: "'swayfx' not in (sway_version.stdout | default(''))"
   changed_when: true
 
-- name: Create Sway configuration directories
+- name: Create Sway configuration subdirectories
   ansible.builtin.file:
     path: "{{ target_user_home }}/.config/sway/{{ sway_item.path }}"
     state: directory
     owner: "{{ target_user_uid }}"
     group: "{{ target_user_gid }}"
     mode: "0755"
-  loop: "{{ lookup('community.general.filetree', role_path + '/templates/sway', wantlist=True) }}"
+  loop: "{{ lookup('community.general.filetree', role_path + '/files/sway', wantlist=True) }}"
   loop_control:
     loop_var: sway_item
   when: sway_item.state == 'directory'
@@ -46,7 +46,7 @@
     owner: "{{ target_user_uid }}"
     group: "{{ target_user_gid }}"
     mode: preserve
-  loop: "{{ lookup('community.general.filetree', role_path + '/templates/sway', wantlist=True) }}"
+  loop: "{{ lookup('community.general.filetree', role_path + '/files/sway', wantlist=True) }}"
   loop_control:
     loop_var: sway_item
   when: sway_item.state == 'file'

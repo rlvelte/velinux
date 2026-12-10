@@ -1,5 +1,5 @@
 ---
-- name: Create the Git configuration directory
+- name: Create Git configuration directory
   ansible.builtin.file:
     path: "{{ target_user_home }}/.config/git"
     state: directory
@@ -7,8 +7,8 @@
     group: "{{ target_user_gid }}"
     mode: "0755"
 
-- name: Deploy the Git configuration files
-  ansible.builtin.template:
+- name: Deploy Git configuration files
+  ansible.builtin.copy:
     src: "git/{{ git_item }}"
     dest: "{{ target_user_home }}/.config/git/{{ git_item }}"
     owner: "{{ target_user_uid }}"

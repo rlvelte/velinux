@@ -1,12 +1,12 @@
 ---
-- name: Create keyd configuration directories
+- name: Create keyd configuration subdirectories
   ansible.builtin.file:
     path: "/etc/keyd/{{ keyd_item.path }}"
     state: directory
     owner: root
     group: root
     mode: "0755"
-  loop: "{{ lookup('community.general.filetree', role_path + '/templates/keyd', wantlist=True) }}"
+  loop: "{{ lookup('community.general.filetree', role_path + '/files/keyd', wantlist=True) }}"
   loop_control:
     loop_var: keyd_item
   when: keyd_item.state == 'directory'
@@ -18,12 +18,12 @@
     owner: root
     group: root
     mode: "0644"
-  loop: "{{ lookup('community.general.filetree', role_path + '/templates/keyd', wantlist=True) }}"
+  loop: "{{ lookup('community.general.filetree', role_path + '/files/keyd', wantlist=True) }}"
   loop_control:
     loop_var: keyd_item
   when: keyd_item.state == 'file'
 
-- name: Enable keyd as the key remapping daemon
+- name: Enable keyd service
   ansible.builtin.systemd:
     name: keyd.service
     enabled: true

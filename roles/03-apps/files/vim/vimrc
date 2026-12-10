@@ -1,0 +1,38 @@
+"           _ _                         _
+"__   _____| (_)_ __  _   ___  ____   _(_)_ __ ___
+"\ \ / / _ \ | | '_ \| | | \ \/ /\ \ / / | '_ ` _ \
+" \ V /  __/ | | | | | |_| |>  <  \ V /| | | | | | |
+"  \_/ \___|_|_|_| |_|\__,_/_/\_\  \_/ |_|_| |_| |_|
+"                                      vim by rvelte
+
+if empty($XDG_STATE_HOME)
+  let s:vim_state = expand('~/.local/state/vim')
+else
+  let s:vim_state = expand($XDG_STATE_HOME . '/vim')
+endif
+
+if empty($XDG_CACHE_HOME)
+  let s:vim_cache = expand('~/.cache/vim')
+else
+  let s:vim_cache = expand($XDG_CACHE_HOME . '/vim')
+endif
+
+for s:vim_path in [s:vim_state, s:vim_state . '/backup', s:vim_state . '/undo', s:vim_state . '/view', s:vim_cache . '/swap']
+  if !isdirectory(s:vim_path)
+    call mkdir(s:vim_path, 'p', 0700)
+  endif
+endfor
+
+execute 'set backupdir=' . fnameescape(s:vim_state . '/backup//')
+execute 'set directory=' . fnameescape(s:vim_cache . '/swap//')
+execute 'set undodir=' . fnameescape(s:vim_state . '/undo')
+execute 'set viewdir=' . fnameescape(s:vim_state . '/view')
+execute 'set viminfofile=' . fnameescape(s:vim_state . '/viminfo')
+
+set backup
+set undofile
+set viewoptions=cursor,folds,slash,unix
+let g:netrw_home = s:vim_state
+nnoremap <silent> <Leader>e :Lexplore<CR>
+
+unlet s:vim_path s:vim_state s:vim_cache

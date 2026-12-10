@@ -29,17 +29,17 @@
     state: present
   when: velinux_user_packages | length > 0
 
-- name: Check whether lingering is enabled for the target user
+- name: Check whether lingering is enabled for target user
   ansible.builtin.stat:
     path: "/var/lib/systemd/linger/{{ target_user }}"
   register: linger_file
 
-- name: Enable lingering for the target user
+- name: Enable lingering for target user
   ansible.builtin.command: "loginctl enable-linger {{ target_user }}"
   when: not linger_file.stat.exists
   changed_when: true
 
-- name: Wait for the user manager of the target user
+- name: Wait for target user systemd manager
   ansible.builtin.wait_for:
     path: "/run/user/{{ target_user_uid }}/systemd/private"
     state: present
@@ -57,7 +57,7 @@
     - wireplumber.service
   changed_when: true
 
-- name: Create the configuration directory
+- name: Create user configuration directory
   ansible.builtin.file:
     path: "{{ target_user_home }}/.config"
     state: directory
@@ -71,10 +71,10 @@
 - name: Configure Bash
   ansible.builtin.include_tasks: bash.yml
 
-- name: Configure Pwsh
+- name: Configure PowerShell
   ansible.builtin.include_tasks: pwsh.yml
 
-- name: Configure Fonts
+- name: Install fonts
   ansible.builtin.include_tasks: fonts.yml
 
 - name: Configure GnuPG
@@ -92,7 +92,7 @@
 - name: Configure Noctalia
   ansible.builtin.include_tasks: noctalia.yml
 
-- name: Reload the user systemd manager
+- name: Reload user systemd manager
   ansible.builtin.command:
     cmd: >-
       runuser -u {{ target_user }} --

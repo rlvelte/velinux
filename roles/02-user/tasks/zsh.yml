@@ -1,5 +1,5 @@
 ---
-- name: Create Zsh configuration root
+- name: Create Zsh configuration directory
   ansible.builtin.file:
     path: "{{ target_user_home }}/.config/zsh"
     state: directory
@@ -52,14 +52,14 @@
     - name: zsh-eza
       repo: https://github.com/z-shell/zsh-eza.git
 
-- name: Create Zsh configuration directories
+- name: Create Zsh configuration subdirectories
   ansible.builtin.file:
     path: "{{ target_user_home }}/.config/zsh/{{ zsh_item.path }}"
     state: directory
     owner: "{{ target_user_uid }}"
     group: "{{ target_user_gid }}"
     mode: "0755"
-  loop: "{{ lookup('community.general.filetree', role_path + '/templates/zsh', wantlist=True) }}"
+  loop: "{{ lookup('community.general.filetree', role_path + '/files/zsh', wantlist=True) }}"
   loop_control:
     loop_var: zsh_item
   when: zsh_item.state == 'directory'
@@ -67,28 +67,28 @@
 - name: Deploy Zsh configuration files
   ansible.builtin.copy:
     src: "{{ zsh_item.src }}"
-    dest: "{{ target_user_home }}/.config/zsh/{{ zsh_item.path | regex_replace('\\.j2$', '') }}"
+    dest: "{{ target_user_home }}/.config/zsh/{{ zsh_item.path }}"
     owner: "{{ target_user_uid }}"
     group: "{{ target_user_gid }}"
     mode: "0644"
-  loop: "{{ lookup('community.general.filetree', role_path + '/templates/zsh', wantlist=True) }}"
+  loop: "{{ lookup('community.general.filetree', role_path + '/files/zsh', wantlist=True) }}"
   loop_control:
     loop_var: zsh_item
   when: zsh_item.state == 'file'
 
-- name: Deploy the Starship configuration
+- name: Deploy Starship configuration file
   ansible.builtin.copy:
     src: "{{ starship_item.src }}"
-    dest: "{{ target_user_home }}/.config/{{ starship_item.path | regex_replace('\\.j2$', '') }}"
+    dest: "{{ target_user_home }}/.config/{{ starship_item.path }}"
     owner: "{{ target_user_uid }}"
     group: "{{ target_user_gid }}"
     mode: "0644"
-  loop: "{{ lookup('community.general.filetree', role_path + '/templates/starship', wantlist=True) }}"
+  loop: "{{ lookup('community.general.filetree', role_path + '/files/starship', wantlist=True) }}"
   loop_control:
     loop_var: starship_item
   when: starship_item.state == 'file'
 
-- name: Link the Zsh environment file from the home directory
+- name: Link Zsh environment file from home directory
   ansible.builtin.file:
     src: "{{ target_user_home }}/.config/zsh/.zshenv"
     dest: "{{ target_user_home }}/.zshenv"
