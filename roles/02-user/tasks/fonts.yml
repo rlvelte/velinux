@@ -14,7 +14,7 @@
                   | map(attribute='browser_download_url') | first),
           'dest': target_user_home ~ '/.local/share/fonts/' ~ nerd_font
         }] }}"
-  loop: "{{ velinux_user_fonts }}"
+  loop: "{{ velinux_user_nerd_fonts }}"
   loop_control:
     loop_var: nerd_font
 

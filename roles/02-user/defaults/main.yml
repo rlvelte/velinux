@@ -1,5 +1,5 @@
 ---
-velinux_mango_version: "0.18.5"
+velinux_mango_version: "0.19.14"
 velinux_mango_wlroots_version: "0.20.2"
 velinux_mango_scenefx_version: "0.5"
 
@@ -70,7 +70,7 @@ velinux_user_packages:
   - pinentry-qt6
   - starship
 
-velinux_user_fonts:
+velinux_user_nerd_fonts:
   - JetBrainsMono
   - Go-Mono
   - GoogleSansCode
