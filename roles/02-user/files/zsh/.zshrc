@@ -22,6 +22,11 @@ fi
 # ZSH
 export ZSH="$ZDOTDIR/oh-my-zsh"
 export ZSH_CUSTOM="$ZDOTDIR/oh-my-zsh/custom"
+mkdir -p "${ZSH_COMPDUMP%/*}"
+
+# History
+HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history"
+mkdir -p "${HISTFILE%/*}"
 
 # Configurations
 for f in $ZDOTDIR/source.d/*.sh(N); do
@@ -40,6 +45,3 @@ plugins=(
 # Source
 source $ZSH/oh-my-zsh.sh
 eval "$(starship init zsh)"
-
-# History
-HISTFILE="$ZDOTDIR/.hist_zsh"

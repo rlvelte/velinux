@@ -9,13 +9,13 @@ if tty -s 2>/dev/null; then
 fi
 
 # Golang
-export GOPATH="$HOME/.go"
+export GOPATH="${XDG_DATA_HOME:-$HOME/.local/share}/go"
 export GOMODCACHE="$GOPATH/pkg/mod"
-export GOCACHE="$GOPATH/.cache/go-build"
+export GOCACHE="${XDG_CACHE_HOME:-$HOME/.cache}/go-build"
 export PATH="$PATH:$GOPATH/bin"
 
 # Npm
-export NPM_CONFIG_CACHE="$HOME/.cache/npm"
+export NPM_CONFIG_CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/npm"
 
 # Opencode
 export PATH="$PATH:$HOME/.opencode/bin"

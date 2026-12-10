@@ -9,13 +9,18 @@ if (-not [Console]::IsInputRedirected) {
 }
 
 # Golang
-$env:GOPATH = "$HOME/.go"
+$GoDataHome = if ($env:XDG_DATA_HOME) { $env:XDG_DATA_HOME } else { "$HOME/.local/share" }
+$env:GOPATH = "$GoDataHome/go"
 $env:GOMODCACHE = "$env:GOPATH/pkg/mod"
-$env:GOCACHE = "$env:GOPATH/.cache/go-build"
+$CacheHome = if ($env:XDG_CACHE_HOME) { $env:XDG_CACHE_HOME } else { "$HOME/.cache" }
+$env:GOCACHE = "$CacheHome/go-build"
 $env:PATH += ":$env:GOPATH/bin"
 
 # Npm
-$env:NPM_CONFIG_CACHE = "$HOME/.cache/npm"
+$env:NPM_CONFIG_CACHE = "$CacheHome/npm"
 
 # Opencode
 $env:PATH += ":$HOME/.opencode/bin"
+
+# Aspire
+$env:PATH += ":$HOME/.aspire/bin"

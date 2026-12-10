@@ -6,4 +6,4 @@
 #                                   zsh by rvelte
 
 export ZDOTDIR="$HOME/.config/zsh"
-export ZSH_COMPDUMP="$ZDOTDIR/.zcompdump"
+export ZSH_COMPDUMP="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/.zcompdump"

@@ -1,7 +1,8 @@
 #!/bin/bash
 
 # History
-HISTFILE="$BASHDOTDIR/.hist_bash"
+HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/bash/history"
+mkdir -p "${HISTFILE%/*}"
 HISTSIZE=50000
 HISTFILESIZE=50000
 HISTTIMEFORMAT='%F %T '
