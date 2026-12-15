@@ -7,7 +7,15 @@
     state: present
     autorefresh: true
     auto_import_keys: true
+    runrefresh: true
+    priority: "{{ item.priority | default(90) }}"
   loop: "{{ velinux_system_repositories }}"
+  register: velinux_system_repositories_result
+
+- name: Trust and import GPG keys for system repositories
+  ansible.builtin.command: zypper --non-interactive --gpg-auto-import-keys refresh
+  when: velinux_system_repositories_result.changed
+  changed_when: true
 
 - name: Update kernel and firmware
   community.general.zypper:

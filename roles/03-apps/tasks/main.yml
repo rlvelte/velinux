@@ -14,7 +14,15 @@
     state: present
     autorefresh: true
     auto_import_keys: true
+    runrefresh: true
+    priority: "{{ item.priority | default(120) }}"
   loop: "{{ velinux_apps_repositories }}"
+  register: velinux_apps_repositories_result
+
+- name: Trust and import GPG keys for app repositories
+  ansible.builtin.command: zypper --non-interactive --gpg-auto-import-keys refresh
+  when: velinux_apps_repositories_result.changed
+  changed_when: true
 
 - name: Install app dependencies
   ansible.builtin.package:

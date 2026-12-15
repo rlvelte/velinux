@@ -15,13 +15,38 @@
     state: present
     autorefresh: true
     auto_import_keys: true
+    runrefresh: true
+    priority: "{{ item.priority | default(120) }}"
   loop: "{{ velinux_user_repositories }}"
+  register: velinux_user_repositories_result
+
+- name: Trust and import GPG keys for user repositories
+  ansible.builtin.command: zypper --non-interactive --gpg-auto-import-keys refresh
+  when: velinux_user_repositories_result.changed
+  changed_when: true
 
 - name: Install user dependencies
   ansible.builtin.package:
     name: "{{ velinux_user_dependencies }}"
     state: present
   when: velinux_user_dependencies | length > 0
+
+- name: Re-gather package facts after dependency installation
+  ansible.builtin.package_facts:
+    manager: auto
+
+- name: Assert all user dependencies actually installed
+  ansible.builtin.assert:
+    that:
+      - item in ansible_facts.packages
+    fail_msg: >-
+      {{ item }} was not installed. This usually means zypper's dependency
+      solver silently auto-picked an alternative solution (e.g. due to a
+      package being offered by multiple repositories with clashing
+      priorities). Resolve the conflict manually with
+      'zypper install {{ item }}' and re-run, or adjust repository
+      priorities in roles/02-user/defaults/main.yml.
+  loop: "{{ velinux_user_dependencies }}"
 
 - name: Install user packages
   ansible.builtin.package:
