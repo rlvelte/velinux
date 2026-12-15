@@ -17,6 +17,7 @@
     repo: https://github.com/ohmybash/oh-my-bash.git
     dest: "{{ target_user_home }}/.config/bash/oh-my-bash"
     update: true
+  become: true
   become_user: "{{ target_user }}"
   when: not oh_my_bash.stat.exists
 
@@ -52,4 +53,5 @@
     owner: "{{ target_user_uid }}"
     group: "{{ target_user_gid }}"
     force: true
+  become: true
   become_user: "{{ target_user }}"

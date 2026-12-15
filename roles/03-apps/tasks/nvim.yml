@@ -9,6 +9,7 @@
     repo: https://github.com/LazyVim/starter.git
     dest: "{{ target_user_home }}/.config/nvim"
     update: false
+  become: true
   become_user: "{{ target_user }}"
   when: not nvim_config.stat.exists
 

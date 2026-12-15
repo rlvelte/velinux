@@ -23,4 +23,5 @@
     owner: "{{ target_user_uid }}"
     group: "{{ target_user_gid }}"
     force: true
+  become: true
   become_user: "{{ target_user }}"
