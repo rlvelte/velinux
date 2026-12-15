@@ -25,15 +25,23 @@
   changed_when: true
 
 - name: Install app dependencies
-  ansible.builtin.package:
-    name: "{{ velinux_apps_dependencies }}"
-    state: present
+  ansible.builtin.command:
+    cmd: "zypper --non-interactive install --auto-agree-with-licenses -- {{ apps_dependency_item }}"
+  register: velinux_apps_dependency_result
+  changed_when: "'Nothing to do.' not in velinux_apps_dependency_result.stdout"
+  loop: "{{ velinux_apps_dependencies }}"
+  loop_control:
+    loop_var: apps_dependency_item
   when: velinux_apps_dependencies | length > 0
 
 - name: Install app packages
-  ansible.builtin.package:
-    name: "{{ velinux_apps_packages }}"
-    state: present
+  ansible.builtin.command:
+    cmd: "zypper --non-interactive install --auto-agree-with-licenses -- {{ apps_package_item }}"
+  register: velinux_apps_package_result
+  changed_when: "'Nothing to do.' not in velinux_apps_package_result.stdout"
+  loop: "{{ velinux_apps_packages }}"
+  loop_control:
+    loop_var: apps_package_item
   when: velinux_apps_packages | length > 0
 
 - name: Configure Kitty

@@ -26,9 +26,13 @@
   changed_when: true
 
 - name: Install user dependencies
-  ansible.builtin.package:
-    name: "{{ velinux_user_dependencies }}"
-    state: present
+  ansible.builtin.command:
+    cmd: "zypper --non-interactive install --auto-agree-with-licenses -- {{ user_dependency_item }}"
+  register: velinux_user_dependency_result
+  changed_when: "'Nothing to do.' not in velinux_user_dependency_result.stdout"
+  loop: "{{ velinux_user_dependencies }}"
+  loop_control:
+    loop_var: user_dependency_item
   when: velinux_user_dependencies | length > 0
 
 - name: Re-gather package facts after dependency installation
@@ -49,9 +53,13 @@
   loop: "{{ velinux_user_dependencies }}"
 
 - name: Install user packages
-  ansible.builtin.package:
-    name: "{{ velinux_user_packages }}"
-    state: present
+  ansible.builtin.command:
+    cmd: "zypper --non-interactive install --auto-agree-with-licenses -- {{ user_package_item }}"
+  register: velinux_user_package_result
+  changed_when: "'Nothing to do.' not in velinux_user_package_result.stdout"
+  loop: "{{ velinux_user_packages }}"
+  loop_control:
+    loop_var: user_package_item
   when: velinux_user_packages | length > 0
 
 - name: Check whether lingering is enabled for target user
