@@ -1,11 +1,4 @@
 ---
-- name: Import repository signing keys
-  ansible.builtin.rpm_key:
-    state: present
-    key: "{{ item.gpgkey }}"
-  loop: "{{ velinux_apps_repositories }}"
-  when: item.gpgkey is defined
-
 - name: Add app repositories
   community.general.zypper_repository:
     name: "{{ item.name }}"
@@ -40,5 +33,5 @@
 - name: Configure Neovim
   ansible.builtin.include_tasks: nvim.yml
 
-- name: Install JetBrains Toolbox
+- name: Configure JetBrains
   ansible.builtin.include_tasks: jetbrains.yml
