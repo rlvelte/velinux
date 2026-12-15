@@ -1,16 +1,4 @@
 ---
-- name: Create keyd configuration subdirectories
-  ansible.builtin.file:
-    path: "/etc/keyd/{{ keyd_item.path }}"
-    state: directory
-    owner: root
-    group: root
-    mode: "0755"
-  loop: "{{ lookup('community.general.filetree', role_path + '/files/keyd', wantlist=True) }}"
-  loop_control:
-    loop_var: keyd_item
-  when: keyd_item.state == 'directory'
-
 - name: Deploy keyd configuration files
   ansible.builtin.copy:
     src: "{{ keyd_item.src }}"

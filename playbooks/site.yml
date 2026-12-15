@@ -10,15 +10,6 @@
         fail_msg: "Unsupported distribution. Supported: openSUSE Tumbleweed."
       tags: always
 
-    - name: Gather package facts
-      ansible.builtin.package_facts:
-        manager: auto
-      tags: always
-
-    - name: Gather service facts
-      ansible.builtin.service_facts:
-      tags: always
-
     - name: Discover regular users on target host
       ansible.builtin.shell:
         cmd: >-

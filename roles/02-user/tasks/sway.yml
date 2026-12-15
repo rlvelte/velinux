@@ -55,17 +55,3 @@
   loop_control:
     loop_var: sway_item
   when: sway_item.state == 'file'
-
-- name: Ensure Sway scripts are executable
-  ansible.builtin.file:
-    path: "{{ target_user_home }}/.config/sway/scripts.d"
-    state: directory
-    owner: "{{ target_user_uid }}"
-    group: "{{ target_user_gid }}"
-    mode: "0755"
-    recurse: true
-
-- name: Remove outdated Thunar window rules
-  ansible.builtin.file:
-    path: "{{ target_user_home }}/.config/sway/config.d/rules/12-thunar.conf"
-    state: absent

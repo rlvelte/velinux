@@ -77,7 +77,7 @@
 - name: Configure PowerShell
   ansible.builtin.include_tasks: pwsh.yml
 
-- name: Install fonts
+- name: Configure Fonts
   ansible.builtin.include_tasks: fonts.yml
 
 - name: Configure GnuPG
