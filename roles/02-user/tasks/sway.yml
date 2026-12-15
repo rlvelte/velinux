@@ -59,3 +59,8 @@
     group: "{{ target_user_gid }}"
     mode: "0755"
     recurse: true
+
+- name: Remove outdated Thunar window rules
+  ansible.builtin.file:
+    path: "{{ target_user_home }}/.config/sway/config.d/rules/12-thunar.conf"
+    state: absent

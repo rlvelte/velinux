@@ -55,3 +55,8 @@
   ansible.builtin.file:
     path: "{{ target_user_home }}/.config/mango/config"
     state: absent
+
+- name: Remove outdated Thunar window rules
+  ansible.builtin.file:
+    path: "{{ target_user_home }}/.config/mango/config.d/rules/12-thunar.conf"
+    state: absent
