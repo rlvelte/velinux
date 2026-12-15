@@ -65,6 +65,9 @@
     group: "{{ target_user_gid }}"
     mode: "0755"
 
+- name: Configure XDG
+  ansible.builtin.include_tasks: environment.yml
+
 - name: Configure Zsh
   ansible.builtin.include_tasks: zsh.yml
 

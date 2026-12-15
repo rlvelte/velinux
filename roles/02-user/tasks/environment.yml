@@ -1,0 +1,16 @@
+---
+- name: Create environment.d directory
+  ansible.builtin.file:
+    path: "{{ target_user_home }}/.config/environment.d"
+    state: directory
+    owner: "{{ target_user_uid }}"
+    group: "{{ target_user_gid }}"
+    mode: "0755"
+
+- name: Deploy velinux environment baseline
+  ansible.builtin.copy:
+    src: environment.d/10-velinux.conf
+    dest: "{{ target_user_home }}/.config/environment.d/10-velinux.conf"
+    owner: "{{ target_user_uid }}"
+    group: "{{ target_user_gid }}"
+    mode: "0644"
