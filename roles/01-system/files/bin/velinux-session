@@ -1,0 +1,17 @@
+#!/bin/sh
+# Export the shared XDG environment before starting the session.
+set -u
+
+if [ "$#" -eq 0 ]; then
+    echo "usage: velinux-session COMMAND [ARG...]" >&2
+    exit 64
+fi
+
+ENV_FILE="${XDG_CONFIG_HOME:-${HOME:?HOME is not set}/.config}/environment.d/10-velinux.conf"
+if [ -r "$ENV_FILE" ]; then
+    set -a
+    . "$ENV_FILE"
+    set +a
+fi
+
+exec "$@"

@@ -32,6 +32,14 @@
   when: greetd_item.state == 'file'
   notify: Restart greetd
 
+- name: Install velinux session wrapper
+  ansible.builtin.copy:
+    src: bin/velinux-session
+    dest: /usr/local/bin/velinux-session
+    owner: root
+    group: root
+    mode: "0755"
+
 - name: Render greetd configuration template
   ansible.builtin.template:
     src: greetd/config.toml.j2

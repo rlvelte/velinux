@@ -1,6 +1,6 @@
 [Desktop Entry]
 Name=Zsh
 Comment=Zhe zsh
-Exec=zsh
+Exec=/usr/local/bin/velinux-session zsh
 Type=Application
 DesktopNames=shell,zsh

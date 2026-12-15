@@ -1,6 +1,6 @@
 [Desktop Entry]
 Name=Bash
 Comment=Bourne Again SHell
-Exec=bash
+Exec=/usr/local/bin/velinux-session bash
 Type=Application
 DesktopNames=shell,bash
