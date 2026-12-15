@@ -1,3 +1,12 @@
----
+# ansible-lint configuration
+exclude_paths:
+  # Repo history, not playbook content
+  - .git
+
 skip_list:
-  - var-naming[no-role-prefix]
+  # Numbered role names (01-system, 02-user, 03-apps) are a repo convention
+  - role-name
+  # URLs and one-line shell commands exceed 160 chars; not worth contorting
+  - yaml[line-length]
+  # Rolling tools (oh-my-*, LazyVim starter) are intentionally unpinned
+  - latest[git]
