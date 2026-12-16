@@ -17,7 +17,7 @@
     rm -rf /tmp/wlroots-build /tmp/scenefx-build /tmp/swayfx-build
     clone https://gitlab.freedesktop.org/wlroots/wlroots.git 0.19.3 /tmp/wlroots-build
     cd /tmp/wlroots-build
-    meson setup build --prefix=/usr -Dbackends=drm,libinput -Dxwayland=enabled
+    meson setup build --prefix=/usr -Dbackends=drm,libinput -Dxwayland=enabled -Dwerror=false
     ninja -C build install
     clone https://github.com/wlrfx/scenefx.git 0.4.1 /tmp/scenefx-build
     cd /tmp/scenefx-build

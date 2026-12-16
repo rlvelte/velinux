@@ -3,20 +3,24 @@ velinux_apps_repositories:
   - name: sw-vivaldi
     description: "Vivaldi Browser"
     repo: "https://repo.vivaldi.com/archive/rpm/x86_64"
+    key: "https://repo.vivaldi.com/archive/linux_signing_key.pub"
   - name: sw-sublime
     description: "Sublime Text"
     repo: "https://download.sublimetext.com/rpm/stable/x86_64"
+    key: "https://download.sublimetext.com/sublimehq-rpm-pub.gpg"
   - name: sw-microsoft
     description: "Microsoft Production"
     repo: "https://packages.microsoft.com/opensuse/15/prod/"
   - name: sw-librewolf
     description: "LibreWolf Browser"
     repo: "https://repo.librewolf.net"
+    key: "https://repo.librewolf.net/pubkey.gpg"
   - name: sw-vscodium
     description: "VSCodium"
     repo: "https://paulcarroty.gitlab.io/vscodium-deb-rpm-repo/rpms/"
+    key: "https://gitlab.com/paulcarroty/vscodium-deb-rpm-repo/raw/master/pub.gpg"
   - name: obs-rvelte
-    description: "RVelte OBS)"
+    description: "RVelte OBS"
     repo: "https://download.opensuse.org/repositories/home:/rvelte/openSUSE_Tumbleweed/"
 
 velinux_apps_dependencies:
