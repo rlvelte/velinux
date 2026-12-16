@@ -1,0 +1,8 @@
+---
+- name: Deploy XDG user directories
+  ansible.builtin.copy:
+    src: dirs/user-dirs.dirs
+    dest: "{{ target_user_home }}/.config/user-dirs.dirs"
+    owner: "{{ target_user_uid }}"
+    group: "{{ target_user_gid }}"
+    mode: "0644"

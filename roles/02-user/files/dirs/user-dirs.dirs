@@ -1,0 +1,15 @@
+#            _ _
+# __   _____| (_)_ __  _   ___  _____ _ ____   __
+# \ \ / / _ \ | | '_ \| | | \ \/ / _ \ '_ \ \ / /
+#  \ V /  __/ | | | | | |_| |>  <  __/ | | \ V /
+#   \_/ \___|_|_|_| |_|\__,_/_/\_\___|_| |_|\_/
+#					        environment by rvelte
+
+XDG_DESKTOP_DIR="$HOME/_desktop"
+XDG_DOWNLOAD_DIR="$HOME/_downloads"
+XDG_TEMPLATES_DIR="$HOME/_templates"
+XDG_PUBLICSHARE_DIR="$HOME/_public"
+XDG_DOCUMENTS_DIR="$HOME/_documents"
+XDG_MUSIC_DIR="$HOME/_music"
+XDG_PICTURES_DIR="$HOME/_pictures"
+XDG_VIDEOS_DIR="$HOME/_videos"
